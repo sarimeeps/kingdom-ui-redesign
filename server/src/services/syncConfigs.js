@@ -36,13 +36,13 @@ function parseKpop(item) {
         return {
             ...base,
             artist: item.name,
-            album: null
+            title: null
         }
     }
     return {
         ...base,
         artist: item.name.slice(0, index),
-        album: item.name.slice(index + separator.length),
+        title: item.name.slice(index + separator.length),
     }
 }
 
@@ -67,6 +67,31 @@ export const bookConfig = {
             book_price: b.price,
             isbn: b.isbn,
             book_available: b.available
+        }
+    }
+}
+
+export const kpopConfig = {
+    categoryId: process.env.KPOP_CAT_ID,
+    table: 'kpop',
+    key: 'clover_id',
+    columns:  {
+        kpop_artist: 'text',
+        kpop_title: 'text',
+        kpop_price: 'numeric',
+        clover_id: 'text',
+        kpop_available: 'boolean'
+    },
+    updateColumns: ['kpop_price', 'kpop_available'],
+    parse: (item) => {
+        if (!item.id) return null
+        const k = parseKpop(item)
+        return {
+            kpop_artist: k.artist,
+            kpop_title: k.title,
+            kpop_price: k.price,
+            clover_id: k.cloverId,
+            kpop_available: k.available
         }
     }
 }

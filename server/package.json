@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon src/app.js",
     "sync:books": "node src/scripts/syncBooks.js",
-    "sync:covers": "node src/scripts/syncCovers.js"
+    "sync:covers": "node src/scripts/syncCovers.js",
+    "sync:kpop": "node src/scripts/syncKpop.js"
   },
   "keywords": [],
   "author": "",

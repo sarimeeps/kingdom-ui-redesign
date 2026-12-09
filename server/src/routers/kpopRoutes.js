@@ -1,8 +1,8 @@
 import { Router } from "express";
-import { getAllKpopMerch } from "../controllers/kpopController.js";
+import { getKpopItems } from "../controllers/kpopController.js";
 
-const router = Router()
+const kpopRouter = Router()
 
-router.get('/', getAllKpopMerch)
+kpopRouter.get('/', getKpopItems)
 
-export default router
+export default kpopRouter
