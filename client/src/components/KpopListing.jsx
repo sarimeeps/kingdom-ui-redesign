@@ -5,7 +5,7 @@ const KpopListing = ({ title, group, price, image, status }) => {
             <img
                 src={image}
                 alt={title}
-                className="aspect-square drop-shadow-sm object-cover mb-4"
+                className="aspect-square drop-shadow-sm object-cover mb-4 flex items-center justify-center bg-gray-200 border border-gray-300 text-md"
             />
             <p className='text-base text-[var(--text)] truncate w-full'>{group}</p>
             <p className='font-semibold text-[var(--text)] text-[1.375rem] truncate w-full'>{title}</p>

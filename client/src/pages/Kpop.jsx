@@ -32,25 +32,25 @@ const Kpop = () => {
 
   const filteredKpop = products
     .filter(product => currentProdType ? product.type === currentProdType : true)
-    .filter(product => currentArtist ? product.group === currentArtist : true)
+    .filter(product => currentArtist ? product.artist === currentArtist : true)
     .filter(product => !currentStatus || product.status === (currentStatus === 'In Stock'))
   const prodTypeFilteredKpop = products.filter(product => currentProdType ? product.type === currentProdType : true)
 
   const allProdTypes = [...new Set(products.map(product => product.type))]
-  const allArtists = [...new Set(prodTypeFilteredKpop.map(product => product.group))]
+  const allArtists = [...new Set(prodTypeFilteredKpop.map(product => product.artist))]
   const allStatus = ['In Stock', 'Out of Stock']
 
   // Count of matching products per option with other active filters
   const getProdTypeCount = (type) =>
     products
       .filter(p => p.type === type)
-      .filter(p => currentArtist ? p.group === currentArtist : true)
+      .filter(p => currentArtist ? p.artist === currentArtist : true)
       .filter(p => !currentStatus || p.status === (currentStatus === 'In Stock'))
       .length
 
   const getArtistCount = (artist) =>
     products
-      .filter(p => p.group === artist)
+      .filter(p => p.artist === artist)
       .filter(p => currentProdType ? p.type === currentProdType : true)
       .filter(p => !currentStatus || p.status === (currentStatus === 'In Stock'))
       .length
@@ -59,7 +59,7 @@ const Kpop = () => {
     products
       .filter(p => p.status === (statusLabel === 'In Stock'))
       .filter(p => currentProdType ? p.type === currentProdType : true)
-      .filter(p => currentArtist ? p.group === currentArtist : true)
+      .filter(p => currentArtist ? p.artist === currentArtist : true)
       .length
 
   const sortedKpop = [...filteredKpop].sort((a, b) => {
@@ -88,7 +88,7 @@ const Kpop = () => {
   }, [currentArtist, currentStatus])
 
   const [currentPage, setCurrentPage] = useState(1);
-  const cardsPerPage = 12;
+  const cardsPerPage = 24;
 
   const lastCardIndex = currentPage * cardsPerPage;
   const firstCardIndex = lastCardIndex - cardsPerPage;
@@ -171,10 +171,10 @@ const Kpop = () => {
               <li key={product.id} className='w-full'>
                 <KpopListing
                   title={product.title}
-                  group={product.group}
+                  group={product.artist}
                   price={product.price}
                   image={product.image}
-                  status={product.status} />
+                  status={product.available} />
               </li>
             ))}
         </ul>

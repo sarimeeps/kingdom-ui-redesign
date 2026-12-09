@@ -10,7 +10,7 @@ const AboutUs = () => {
   return (
     <div className="flex flex-col items-center">
       <div className='w-full bg-linear-to-l bg-linear-to-r from-[#E79CD6]/50 to-[#E7AAD4]/50 to-[#E6ABC9]/50 to-[#E8B7D2]/50 to-[#F4C6D3]/50'>
-        <div className="w-full mb-10 flex flex-col border items-center justify-center gap-15 lg:p-20 lg:flex-row lg:items-start">
+        <div className="w-full mb-10 flex flex-col items-center justify-center gap-15 lg:p-20 lg:flex-row lg:items-start">
           <div className="text-center lg:text-left lg:max-w-4xl">
             <h1 className="my-6">About Kingdom</h1>
             <hr class="hidden lg:block w-12 h-1 mb-6 bg-[var(--text-h)] "></hr>
@@ -62,7 +62,7 @@ const AboutUs = () => {
 
       <div className="w-full bg-linear-to-l from-[#E79CD6]/50 to-[#E7AAD4]/50 to-[#E6ABC9]/50 to-[#E8B7D2]/50 to-[#F4C6D3]/50 flex flex-col lg:items-start justify-center lg:gap-5 lg:p-20">
         <div className='flex flex-col items-center justify-center gap-10 p-10 lg:p-20'>
-          <div className="w-full border gap-6 p-10 text-center lg:text-left">
+          <div className="w-full gap-6 p-10 text-center lg:text-left">
             <h1>Our Story</h1>
             <hr class="hidden lg:block w-12 h-1 mb-6 bg-[var(--text-h)] "></hr>
             <p className="text-xl font-medium">
